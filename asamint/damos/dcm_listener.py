@@ -41,6 +41,7 @@ class BaseListener(antlr4.ParseTreeListener):
     def __init__(self, *args, **kws):
         super().__init__(*args, **kws)
         self.logger = Logger(__name__)
+        self.result = None
 
     def getList(self, attr):
         return [x.phys for x in attr] if attr else []
@@ -96,6 +97,7 @@ class BaseListener(antlr4.ParseTreeListener):
 class Dcm20Listener(BaseListener):
     def exitKonservierung(self, ctx):
         ctx.phys = {"kopf": self.getNT(ctx.kopf), "rumpf": self.getNT(ctx.rumpf), "version": ctx.version.phys}
+        self.result = ctx.phys
 
     def exitFile_format(self, ctx):
         if ctx.version is None:

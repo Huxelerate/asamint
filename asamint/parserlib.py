@@ -85,7 +85,7 @@ class ParserWrapper:
             listener = self.listener()
             walker = antlr4.ParseTreeWalker()
             walker.walk(listener, tree)
-            return listener
+            return listener.result
 
     def parseFromFile(self, filename, encoding="latin-1", trace=False):
         if filename == ":memory:":
